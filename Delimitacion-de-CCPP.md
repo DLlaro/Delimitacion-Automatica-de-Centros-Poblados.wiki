@@ -88,3 +88,5 @@ pip install flask rasterio shapely geopandas opencv-python
      \\wsl.localhost\Ubuntu\home\<tu_usuario>
      ```
 - Dentro de esa carpeta pega la carpeta [Unet](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Unet)
+
+**13. Descargar el modelo del link del archivo `[modelo_drive](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Unet/Sistema/model)` **
