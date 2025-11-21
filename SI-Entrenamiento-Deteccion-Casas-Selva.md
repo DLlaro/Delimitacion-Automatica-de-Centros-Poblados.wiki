@@ -6,6 +6,7 @@ Notebook usado para el entrenamiento del modelo de Deteccion de Casas en la Selv
 <p align="center">
   <img src="https://i.ibb.co/B5sY7bd5/casas.png" alt="casas" width="400">
 </p>
+
 ## Funciones usadas:
 
 ### [Configuración Mask R-CNN para Detectron2]()
