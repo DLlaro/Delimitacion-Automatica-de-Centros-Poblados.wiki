@@ -1,3 +1,5 @@
+Pasos para entrenar y ejecutar el prototipo funcional que integra el modelo de Segmentacion Semántica que delimita los centros poblados rurales de la selva
+
 ## Requerimientos de hardware
 
 - **GPU NVIDIA** con soporte para CUDA (mínimo recomendado: 6 GB VRAM). Actualizar los controladores estándar de la gráfica : https://www.nvidia.com/Download/index.aspx
@@ -6,11 +8,9 @@
 - **Al menos 10 GB de espacio libre en disco.**
 - **Sistema operativo:** Windows 10/11 (64 bits) con soporte para WSL2.
 
-## Requerimientos para ejecutar el prototipo de delimitación automática
-
 ### Consideraciones:
 
-El modelo de segmentación desarrollado emplea la librería **TensorFlow 2.20 + CUDA**  para optimizar el procesamiento y acelerar significativamente los cálculos.
+El modelo desarrollado emplea la librería **TensorFlow 2.20 + CUDA**  para optimizar el procesamiento y acelerar significativamente los cálculos.
 Se recomienda consultar [la guía oficial de instalación de TensorFlow](https://www.tensorflow.org/install/pip?hl=es-419#windows-wsl2)
 , a fin de obtener información actualizada y considerar posibles cambios u obsolescencias que puedan afectar las indicaciones de este documento.
 
