@@ -1,4 +1,4 @@
-# Configuración del entorno local para segmentación semántica
+# Configuración para el modelo de delimitación de centros poblados en la selva
 Pasos para entrenar y ejecutar el prototipo funcional que integra el modelo de Segmentacion Semántica que delimita los centros poblados rurales de la selva
 
 ## Requerimientos de hardware
