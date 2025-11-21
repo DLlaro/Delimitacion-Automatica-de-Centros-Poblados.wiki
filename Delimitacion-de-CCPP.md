@@ -87,4 +87,4 @@ pip install flask rasterio shapely geopandas opencv-python
      ```bash
      \\wsl.localhost\Ubuntu\home\<tu_usuario>
      ```
-- Dentro de esa carpeta pega la carpeta [Unet](https://github.com/DLlaro/Deteccion-CCPP-Selva/tree/main/Selva/Delimitacion de ccpp/Unet)
+- Dentro de esa carpeta pega la carpeta [Unet](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion de ccpp/Unet)
