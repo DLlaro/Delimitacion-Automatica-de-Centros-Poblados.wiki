@@ -88,7 +88,7 @@ pip install flask rasterio shapely geopandas opencv-python
      ```bash
      \\wsl.localhost\Ubuntu\home\<tu_usuario>
      ```
-- Dentro de esa ruta pega la carpeta [Unet](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp)
+- Dentro de esa ruta pega la carpeta [Unet/Sistema](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp)
 
 **13. Descargar el modelo del link dentro del archivo [modelo_drive](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Unet/Sistema/model)**
 Una vez descargado el archivo `.keras` pegar dentro del entorno WSL, en el siguiente path:  
