@@ -3,8 +3,7 @@
 ## Descripción General
 Notebook usado para el entrenamiento del modelo de Deteccion de Casas en la Selva Peruana
 
-<a href="https://ibb.co/ycsxMtGc"><img src="https://i.ibb.co/B5sY7bd5/casas.png" alt="casas" border="0"></a>
-
+![casas](https://i.ibb.co/B5sY7bd5/casas.png "Ejemplo de imagen de casas")
 
 ## Funciones usadas:
 
