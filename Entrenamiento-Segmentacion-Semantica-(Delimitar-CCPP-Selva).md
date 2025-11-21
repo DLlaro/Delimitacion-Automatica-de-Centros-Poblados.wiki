@@ -89,7 +89,7 @@ Los callbacks garantizan:
 
 El número final de épocas ejecutadas se obtiene con `len(history.history['loss'])`.
 
-## `[model.save()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)`
+### **[model.save()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)**
 **Parámetros:**
 - `"unet_resnet34_v0.9sentinel_model.keras"`
 
@@ -100,7 +100,7 @@ Guarda el modelo completo en formato `.keras`, incluyendo:
 - configuración de entrenamiento (optimizer, loss, métricas),
 lo cual permite cargarlo posteriormente sin necesidad de recompilarlo.
 
-## `[model.save_weights()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)`
+### *[model.save_weights()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)**
 **Parámetros:**
 - `"unet_resnet34_v0.9sentinel_model.weights.h5"`
 
@@ -110,7 +110,7 @@ Este archivo es más liviano y útil cuando se quiere:
 - cargar pesos en una arquitectura idéntica,
 - o exportarlos a otros formatos.
 
-## `[model.evaluate()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)`
+### **[model.evaluate()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)**
 **Parámetros por cada evaluación:**
 - `train_gen`, `verbose=1`
 - `val_gen`, `verbose=1`
