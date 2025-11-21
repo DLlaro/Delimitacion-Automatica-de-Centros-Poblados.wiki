@@ -1,7 +1,9 @@
 # [Notebook de entrenamiento para segmentación por instancias](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Deteccion-de-casas/Deteccion-De-Instancias)
 
 ## Descripción General
-Notebook usado para leer los datos de la carpeta [dataset_v0.9sentinel_tif](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento%20de%20Unet/dataset_v0.9sentinel_tif), donde se realizan las siguientes actividades listadas de manera general:
+Notebook usado para el entrenamiento del modelo de Deteccion de Casas en la Selva Peruana
+
+<a href="https://ibb.co/ycsxMtGc"><img src="https://i.ibb.co/B5sY7bd5/casas.png" alt="casas" border="0"></a>
 
 
 ## Funciones usadas:
