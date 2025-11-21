@@ -17,10 +17,10 @@ Script usado para leer los datos de la carpeta [dataset_v0.9sentinel_tif](https:
 
 ### [split_dataset_por_ccpp](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/utils.py)
 
-**  * Objetivo**:
+* **Objetivo**:
 Divide un conjunto de imágenes y máscaras en train, validation y test, agrupando los tiles por ID de CCPP para evitar que tiles del mismo asentamiento caigan en particiones distintas.
 
-**  * Características:**
+* **Características:**
 
     - Agrupa tiles por CCPP usando el prefijo "CCPP_" para asegurar consistencia en la división.
     - Genera splits coherentes:
@@ -40,10 +40,10 @@ Divide un conjunto de imágenes y máscaras en train, validation y test, agrupan
 
 ### [TiffDataGeneratorAugmented.py](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/TiffDataGeneratorAugmented.py)
 
-**  * Objetivo**:
+* **Objetivo**:
 Divide un conjunto de imágenes y máscaras en train, validation y test, agrupando los tiles por ID de CCPP para evitar que tiles del mismo asentamiento caigan en particiones distintas.
 
-**  * Características:**
+* **Características:**
 
   - Carga imágenes TIFF multicanal usando rasterio, preservando la estructura original (C,H,W → H,W,C).
   - Ajusta automáticamente el número de canales:
