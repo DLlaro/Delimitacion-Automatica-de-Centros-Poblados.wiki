@@ -1,1 +1,1 @@
-# [Notebook de entrenamiento para segmentación semántica](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/blob/main/Costa/entrenamiento_Costa.ipynb)
+# [Notebook de entrenamiento para segmentación semántica Costa](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/blob/main/Costa/entrenamiento_Costa.ipynb)
