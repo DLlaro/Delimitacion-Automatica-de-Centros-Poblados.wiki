@@ -10,6 +10,14 @@ Notebook usado con los datos del archivo [datasetfinal](https://github.com/DLlar
 - Callbacks
 - Entrenamiento
 - Testeo
+
+## Librerías a instalar
+- numpy
+- rasterio
+- opencv-python
+- tensorflow
+- segmentation-models
+
 ## Funciones Usadas
 
 ### [`get_image_mask_paths(split)`](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/blob/main/Costa/entrenamiento_Costa.ipynb)
