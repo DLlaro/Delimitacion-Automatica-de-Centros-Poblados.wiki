@@ -1,4 +1,4 @@
-# [Notebook de entrenamiento para segmentación por instancias](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Deteccion-de-casas/Deteccion-De-Instancias)
+# [Notebook de entrenamiento para segmentación por instancias](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/blob/main/Selva/Deteccion%20de%20casas%20en%20ccpp/Deteccion_casas_selva.ipynb)
 
 ## Descripción General
 Notebook usado para el entrenamiento del modelo de Deteccion de Casas en la Selva Peruana
