@@ -35,3 +35,34 @@ Divide un conjunto de imágenes y máscaras en train, validation y test, agrupan
       - train_imgs, train_masks
       - val_imgs, val_masks
       - test_imgs, test_masks
+
+## Funciones Usadas:
+
+### [TiffDataGeneratorAugmented.py](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/TiffDataGeneratorAugmented.py)
+
+**  * Objetivo**:
+Divide un conjunto de imágenes y máscaras en train, validation y test, agrupando los tiles por ID de CCPP para evitar que tiles del mismo asentamiento caigan en particiones distintas.
+
+**  * Características:**
+
+  - Carga imágenes TIFF multicanal usando rasterio, preservando la estructura original (C,H,W → H,W,C).
+  - Ajusta automáticamente el número de canales:
+  - Recorta si la imagen tiene más canales de los necesarios.
+  - Replica si tiene menos.
+  - Reescala imágenes y máscaras al target_size especificado (por defecto 512×512), usando:
+  - Interpolación bilineal para imágenes.
+  - Interpolación nearest-neighbor para máscaras (evita distorsión).
+  - Normaliza cada tile individualmente a rango [0, 1] mediante min-max.
+  - Incluye un pipeline de Data Augmentation basado en Albumentations:
+    - Volteos horizontales y verticales.
+    - Rotación aleatoria de 90°.
+    - Shift-Scale-Rotate con bordes reflejados.
+    - Variación de brillo y contraste.
+    - Ruido gaussiano.
+  - Mantiene sincronía imagen-máscara usando additional_targets={'mask':'mask'}.
+  - Convierte máscaras a binario mediante umbral de 0.5.
+  - Estructura compatible con Keras heredando de tf.keras.utils.Sequence:
+  - Implementa __len__(), __getitem__() y on_epoch_end().
+  - Garantiza seguridad multi-thread y shuffling por época.
+  - Permite habilitar o desactivar augmentation mediante el parámetro augment.
+  - Devuelve tensores listos para entrenamiento en formato (batch, H, W, C) y (batch, H, W, 1).
