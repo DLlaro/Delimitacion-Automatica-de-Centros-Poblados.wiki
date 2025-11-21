@@ -1,0 +1,90 @@
+## Requerimientos de hardware
+
+- **GPU NVIDIA** con soporte para CUDA (mínimo recomendado: 6 GB VRAM). Actualizar los controladores estándar de la gráfica : https://www.nvidia.com/Download/index.aspx
+- **Procesador de 4 núcleos o superior.**
+- **Memoria RAM: 16 GB o más.**
+- **Al menos 10 GB de espacio libre en disco.**
+- **Sistema operativo:** Windows 10/11 (64 bits) con soporte para WSL2.
+
+## Requerimientos para ejecutar el prototipo de delimitación automática
+
+### Consideraciones:
+
+El modelo de segmentación desarrollado emplea la librería **TensorFlow 2.20 + CUDA**  para optimizar el procesamiento y acelerar significativamente los cálculos.
+Se recomienda consultar [la guía oficial de instalación de TensorFlow](https://www.tensorflow.org/install/pip?hl=es-419#windows-wsl2)
+, a fin de obtener información actualizada y considerar posibles cambios u obsolescencias que puedan afectar las indicaciones de este documento.
+
+### Programas a instalar:
+
+-   Windows Subsystem for Linux (WSL 2)
+-   Python 3.10
+-   Tensorflow 2.20 y CUDA con CUDNN
+-   Librerías de python:
+    - flask
+    - rasterio
+    - shapely
+    - opencv-python
+
+**1. Entrar en Windows Powershell y ejecutar el siguiente comando para instalar WSL con la distribución de Ubuntu**
+```bash
+wsl --install -d Ubuntu
+```
+**2. Terminada la instalación, ejecutar WSL**
+```bash
+wsl
+```
+**3. Crear un usuario y contraseña para Ubuntu**
+Guía Oficial: https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password
+**4. Actualizar Ubuntu**
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+**5. Verificar que la GPU funciona en WSL**
+```bash
+nvidia-smi
+```
+Si aparece la información de la GPU significa que CUDA está funcionando en WSL2.  
+**6. Descargar python 3.10**
+```bash
+sudo apt install -y python3.10 python3.10-venv python3.10-dev
+```
+y verificamos la versión indique 3.10.X
+```bash
+python3.10 --version
+```
+**7. Crear el entorno virtual con python 3.10 con el siguiente nombre "tf220"**
+```bash
+python3.10 -m venv tf220
+```
+ahora activar el entorno virtual
+```bash
+source tf220/bin/activate
+```
+deberia aparecer al inicio de la ruta `(tf220)`usuario:...  
+**8. Actualizar pip**
+```bash
+pip install --upgrade pip
+```
+**9. Instalar Tensorflow para usar CUDA**
+```bash
+pip install tensorflow[and-cuda]
+```
+**10. Verificar la configuración de la GPU**
+```bash
+python3 -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"
+```
+Si se devuelve una lista de dispositivos GPU como la siguiente, entonces se ha instalado TensorFlow correctamente.  
+```cmd
+[PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+```
+**11. Instalar librerías de python necesarias**
+```bash
+pip install flask rasterio shapely geopandas opencv-python
+```
+**12. Copiar la carpeta [Unet](Unet) dentro de home en WSL**
+- Abre el Explorador de Archivos de windows
+- Ingresa la siguiente ruta
+     ```bash
+     \\wsl.localhost\Ubuntu\home\<tu_usuario>
+     ```
+- Dentro de esa carpeta pega la carpeta [Unet](Unet)
