@@ -3,8 +3,9 @@
 ## Descripción General
 Notebook usado para el entrenamiento del modelo de Deteccion de Casas en la Selva Peruana
 
-![casas](https://i.ibb.co/B5sY7bd5/casas.png "Ejemplo de imagen de casas")
-
+<p align="center">
+  <img src="https://i.ibb.co/B5sY7bd5/casas.png" alt="casas" width="400">
+</p>
 ## Funciones usadas:
 
 ### [Configuración Mask R-CNN para Detectron2]()
