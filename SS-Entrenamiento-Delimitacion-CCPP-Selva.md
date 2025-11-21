@@ -33,15 +33,6 @@ pip install:
   - Pesos preentrenados con `imagenet` para acelerar la convergencia.
   - Salida de **una sola clase** con activación **sigmoide** para segmentación binaria.
 
-### [model.compile](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.ipynb)
-
-- **Compilación del modelo** usando:
-  - Optimizador **Adam** con `learning_rate=1e-4`.
-  - Pérdida combinada **BCE + IoU (bce_jaccard_loss)** para segmentación precisa.
-  - Métricas avanzadas:
-    - **IOUScore()** para medir superposición entre predicción y ground truth.
-    - **FScore()** como equivalente al Dice/F1.
-
 ### [EarlyStopping](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.ipynb)
 
 **Parámetros:**
