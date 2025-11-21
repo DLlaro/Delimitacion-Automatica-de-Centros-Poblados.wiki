@@ -1,4 +1,4 @@
-# [Notebook de entrenamiento para segmentación semántica](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/blob/main/Selva/Deteccion%20de%20casas%20en%20ccpp/Deteccion_casas_selva.ipynb)
+# [Notebook de entrenamiento para segmentación semántica](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/blob/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.ipynb)
 
 ## Descripción General
 Script usado para leer los datos de la carpeta [dataset_v0.9sentinel_tif](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento%20de%20Unet/dataset_v0.9sentinel_tif), donde se realizan las siguientes actividades listadas de manera general:
