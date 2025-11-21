@@ -13,6 +13,17 @@ Script usado para leer los datos de la carpeta [dataset_v0.9sentinel_tif](https:
 - Guardado del modelo
 - Evaluación
 
+## Librerías necesarias para entrenar:
+
+pip install: 
+- python 3.10.x max
+- Tensorflow 2.20
+- scikit-klearn
+- rasterio
+- opencv-python
+- segmentation_models
+- albumentations
+
 ## Funciones Usadas:
 
 ### [sm.Unet](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)
