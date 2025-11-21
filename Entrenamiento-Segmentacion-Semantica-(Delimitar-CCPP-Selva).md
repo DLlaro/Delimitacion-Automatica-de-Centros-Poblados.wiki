@@ -111,7 +111,7 @@ Guarda el modelo completo en formato `.keras`, incluyendo:
 - configuración de entrenamiento (optimizer, loss, métricas),
 lo cual permite cargarlo posteriormente sin necesidad de recompilarlo.
 
-### *[model.save_weights()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)**
+### **[model.save_weights()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)**
 **Parámetros:**
 - `"unet_resnet34_v0.9sentinel_model.weights.h5"`
 
