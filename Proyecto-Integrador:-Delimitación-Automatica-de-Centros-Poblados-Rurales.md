@@ -7,7 +7,7 @@ Los centros poblados rurales de la selva son visibles a simple vista ya que se a
 
 En este Entorno:
 * Se desarrollo un modelo que identifique dichos centros pobladosy se implementó un prototipo funcional que exporte las delimitaciones inferidas.
-  * Para este enfoque se desarrollo un modelo de [segmentación semántica](SegmentacionSemantica)
+  * Para este enfoque se desarrollo un modelo de [segmentación semántica]("Delimitacion de CCPP")
 * Se entreno un modelo para la identificacion de casas en dichos centros poblados a fin de obtener un recuento del número de casas.
   * Para este enfoque se desarrollo un modelo de [segmentación por instancias](SegmentacionInstancias)
 
