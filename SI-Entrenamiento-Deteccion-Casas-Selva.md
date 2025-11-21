@@ -19,31 +19,7 @@ Notebook usado para el entrenamiento del modelo de Deteccion de Casas en la Selv
 
 ### Archivos de Entrada
 
-**Datos de Entrenamiento:**
-- `coco_casas_train.json` - Archivo de anotaciones en formato COCO con las etiquetas de casas
-- `images/` - Directorio con imágenes GeoTIFF (.tif) para entrenamiento
-  - Ejemplo: `iparia_ucayali_10.tif`
-
-**Datos Geoespaciales:**
-- `capa_unida.gpkg` - GeoPackage con polígonos de centros poblados (CCPP)
-- `poligonos_total.gpkg` - GeoPackage con polígonos totales de CCPP (contiene campos `IDCCPP_17` y `NOMCCPP_17`)
-
-**Datos de Prueba:**
-- `images_test/` - Directorio con imágenes GeoTIFF nuevas para evaluación del modelo
-
-### Archivos de Salida
-
-**Modelo Entrenado:**
-- `output/model_final.pth` - Pesos del modelo Mask R-CNN entrenado
-- `output/` - Directorio completo copiado a `output_maskrcnn/` en Google Drive
-
-**Resultados Geoespaciales:**
-- `casas_detectadas.gpkg` - GeoPackage con puntos de casas detectadas, incluyendo CCPP y scores de confianza (capa: `casas_pred`)
-- `ccpp_con_casas.gpkg` - GeoPackage con polígonos de CCPP y conteo de casas por centro poblado (capa: `ccpp_casas`)
-
-### Archivos de Configuración Preentrenados
-- Modelo base de Detectron2: `COCO-InstanceSegmentation/mask_rcnn_R_50_FPN_3x.yaml`
-- Pesos preentrenados descargados automáticamente desde el model zoo de Detectron2
+Por temas de licencia, los archivos realizados para el entrenamiento no pueden ser subidos.
 
 ## Etapas realizadas
 
