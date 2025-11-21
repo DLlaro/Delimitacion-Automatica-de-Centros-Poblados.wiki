@@ -1,0 +1,1 @@
+# Descargar el archivo del link de  `[prototipo_link](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/blob/main/Selva/Delimitacion%20de%20ccpp/Prototipo/Prototipo%20link.txt)` setear los pasos pedidos en [Delimitacion_de_CCPP](Delimitacion_de_CCPP)
