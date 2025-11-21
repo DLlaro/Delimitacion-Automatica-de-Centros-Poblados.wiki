@@ -26,14 +26,14 @@ pip install:
 
 ## Funciones Usadas:
 
-### [sm.Unet](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.py)
+### [sm.Unet](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.ipynb)
 
 - **Construcción de un modelo U-Net** con:
   - Backbone configurable (`resnet34`).
   - Pesos preentrenados con `imagenet` para acelerar la convergencia.
   - Salida de **una sola clase** con activación **sigmoide** para segmentación binaria.
 
-### [model.compile](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.py)
+### [model.compile](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.ipynb)
 
 - **Compilación del modelo** usando:
   - Optimizador **Adam** con `learning_rate=1e-4`.
@@ -42,7 +42,7 @@ pip install:
     - **IOUScore()** para medir superposición entre predicción y ground truth.
     - **FScore()** como equivalente al Dice/F1.
 
-### [EarlyStopping](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.py)
+### [EarlyStopping](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.ipynb)
 
 **Parámetros:**
 - `monitor='val_iou_score'`
@@ -56,7 +56,7 @@ El modo `"max"` indica que se considera mejor un valor mayor de esta métrica.
 El parámetro `patience=10` permite tolerar hasta 10 épocas sin mejoras antes de detenerse.  
 Al finalizar, `restore_best_weights=True` garantiza que el modelo conserve los mejores pesos obtenidos durante el entrenamiento.
 
-### [ModelCheckpoint](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.py)
+### [ModelCheckpoint](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.ipynb)
 
 **Parámetros:**
 - `filepath="unet_resnet34_v0.9sentinel.keras"`
@@ -69,7 +69,7 @@ Guarda automáticamente el modelo en el archivo especificado (`.keras`) cada vez
 Con `save_best_only=True`, solo se almacena la versión con el mejor desempeño.  
 El modo `verbose=1` muestra mensajes indicando cada guardado.
 
-### **[model.compile()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.py)**
+### **[model.compile()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.ipynb)**
 **Parámetros:**
 - `optimizer=Adam(1e-4)`
 - `loss=sm.losses.bce_jaccard_loss`
@@ -82,7 +82,7 @@ Utiliza métricas de segmentación de alto nivel:
 - **IOUScore** para medir la superposición entre predicción y máscara.
 - **FScore** (o Dice/F1) para evaluar la precisión balanceada del modelo.
 
-### **[model.fit()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.py)**
+### **[model.fit()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.ipynb)**
 **Parámetros:**
 - `train_gen`
 - `validation_data=val_gen`
@@ -100,7 +100,7 @@ Los callbacks garantizan:
 
 El número final de épocas ejecutadas se obtiene con `len(history.history['loss'])`.
 
-### **[model.save()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.py)**
+### **[model.save()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.ipynb)**
 **Parámetros:**
 - `"unet_resnet34_v0.9sentinel_model.keras"`
 
@@ -111,7 +111,7 @@ Guarda el modelo completo en formato `.keras`, incluyendo:
 - configuración de entrenamiento (optimizer, loss, métricas),
 lo cual permite cargarlo posteriormente sin necesidad de recompilarlo.
 
-### **[model.save_weights()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.py)**
+### **[model.save_weights()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.ipynb)**
 **Parámetros:**
 - `"unet_resnet34_v0.9sentinel_model.weights.h5"`
 
@@ -121,7 +121,7 @@ Este archivo es más liviano y útil cuando se quiere:
 - cargar pesos en una arquitectura idéntica,
 - o exportarlos a otros formatos.
 
-### **[model.evaluate()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.py)**
+### **[model.evaluate()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.ipynb)**
 **Parámetros por cada evaluación:**
 - `train_gen`, `verbose=1`
 - `val_gen`, `verbose=1`
