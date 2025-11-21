@@ -58,7 +58,7 @@ Guarda automáticamente el modelo en el archivo especificado (`.keras`) cada vez
 Con `save_best_only=True`, solo se almacena la versión con el mejor desempeño.  
 El modo `verbose=1` muestra mensajes indicando cada guardado.
 
-### **model.compile()**
+### **[model.compile()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)**
 **Parámetros:**
 - `optimizer=Adam(1e-4)`
 - `loss=sm.losses.bce_jaccard_loss`
@@ -71,7 +71,7 @@ Utiliza métricas de segmentación de alto nivel:
 - **IOUScore** para medir la superposición entre predicción y máscara.
 - **FScore** (o Dice/F1) para evaluar la precisión balanceada del modelo.
 
-### **model.fit()**
+### **[model.fit()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)**
 **Parámetros:**
 - `train_gen`
 - `validation_data=val_gen`
@@ -88,6 +88,42 @@ Los callbacks garantizan:
 - guardado automático del mejor modelo.
 
 El número final de épocas ejecutadas se obtiene con `len(history.history['loss'])`.
+
+## `[model.save()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)`
+**Parámetros:**
+- `"unet_resnet34_v0.9sentinel_model.keras"`
+
+**Descripción:**
+Guarda el modelo completo en formato `.keras`, incluyendo:
+- arquitectura,
+- pesos,
+- configuración de entrenamiento (optimizer, loss, métricas),
+lo cual permite cargarlo posteriormente sin necesidad de recompilarlo.
+
+## `[model.save_weights()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)`
+**Parámetros:**
+- `"unet_resnet34_v0.9sentinel_model.weights.h5"`
+
+**Descripción:**
+Guarda únicamente los **pesos** entrenados del modelo.  
+Este archivo es más liviano y útil cuando se quiere:
+- cargar pesos en una arquitectura idéntica,
+- o exportarlos a otros formatos.
+
+## `[model.evaluate()](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)`
+**Parámetros por cada evaluación:**
+- `train_gen`, `verbose=1`
+- `val_gen`, `verbose=1`
+- `test_gen`, `verbose=1`
+
+**Descripción:**
+Evalúa el modelo en cada uno de los tres conjuntos: entrenamiento, validación y prueba.  
+Devuelve un arreglo con tres valores:
+1. **Pérdida (loss)**
+2. **Índice de Intersección sobre Unión (IoU)**
+3. **F1-score (Dice)**
+
+El parámetro `verbose=1` muestra el progreso durante la evaluación.
 
 ## Archivos Usados:
 
