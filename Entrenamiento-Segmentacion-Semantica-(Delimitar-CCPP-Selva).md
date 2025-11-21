@@ -15,7 +15,83 @@ Script usado para leer los datos de la carpeta [dataset_v0.9sentinel_tif](https:
 
 ## Funciones Usadas:
 
-### [split_dataset_por_ccpp](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/utils.py)
+### [sm.Unet](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)
+
+- **Construcción de un modelo U-Net** con:
+  - Backbone configurable (`resnet34`).
+  - Pesos preentrenados con `imagenet` para acelerar la convergencia.
+  - Salida de **una sola clase** con activación **sigmoide** para segmentación binaria.
+
+### [model.compile](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)
+
+- **Compilación del modelo** usando:
+  - Optimizador **Adam** con `learning_rate=1e-4`.
+  - Pérdida combinada **BCE + IoU (bce_jaccard_loss)** para segmentación precisa.
+  - Métricas avanzadas:
+    - **IOUScore()** para medir superposición entre predicción y ground truth.
+    - **FScore()** como equivalente al Dice/F1.
+
+### [EarlyStopping](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)
+
+**Parámetros:**
+- `monitor='val_iou_score'`
+- `mode='max'`
+- `patience=10`
+- `restore_best_weights=True`
+
+**Descripción:**
+Detiene el entrenamiento automáticamente cuando la métrica `val_iou_score` deja de mejorar.  
+El modo `"max"` indica que se considera mejor un valor mayor de esta métrica.  
+El parámetro `patience=10` permite tolerar hasta 10 épocas sin mejoras antes de detenerse.  
+Al finalizar, `restore_best_weights=True` garantiza que el modelo conserve los mejores pesos obtenidos durante el entrenamiento.
+
+### [ModelCheckpoint](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/entrenar_v0.9sentinel.py)
+
+**Parámetros:**
+- `filepath="unet_resnet34_v0.9sentinel.keras"`
+- `monitor='val_loss'`
+- `save_best_only=True`
+- `verbose=1`
+
+**Descripción:**
+Guarda automáticamente el modelo en el archivo especificado (`.keras`) cada vez que la `val_loss` mejore.  
+Con `save_best_only=True`, solo se almacena la versión con el mejor desempeño.  
+El modo `verbose=1` muestra mensajes indicando cada guardado.
+
+### **model.compile()**
+**Parámetros:**
+- `optimizer=Adam(1e-4)`
+- `loss=sm.losses.bce_jaccard_loss`
+- `metrics=[sm.metrics.IOUScore(), sm.metrics.FScore()]`
+
+**Descripción:**
+Compila el modelo U-Net con el optimizador **Adam** usando un `learning_rate=1e-4`, adecuado para segmentación estable.  
+Emplea la pérdida combinada **BCE + Jaccard**, que favorece buena discriminación de bordes y penaliza falsos positivos/negativos.  
+Utiliza métricas de segmentación de alto nivel:
+- **IOUScore** para medir la superposición entre predicción y máscara.
+- **FScore** (o Dice/F1) para evaluar la precisión balanceada del modelo.
+
+### **model.fit()**
+**Parámetros:**
+- `train_gen`
+- `validation_data=val_gen`
+- `epochs=100`
+- `verbose=1`
+- `callbacks=[early_stop, checkpoint]`
+
+**Descripción:**
+Lanza el proceso de entrenamiento con un máximo de 100 épocas, usando los generadores de imágenes y máscaras.  
+El parámetro `verbose=1` muestra el progreso detallado en consola.  
+Los callbacks garantizan:
+- entrenamiento más eficiente,
+- prevención del sobreentrenamiento,
+- guardado automático del mejor modelo.
+
+El número final de épocas ejecutadas se obtiene con `len(history.history['loss'])`.
+
+## Archivos Usados:
+
+### utils.py que contiene -> [split_dataset_por_ccpp](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/utils.py)
 
 * **Objetivo**:
 Divide un conjunto de imágenes y máscaras en train, validation y test, agrupando los tiles por ID de CCPP para evitar que tiles del mismo asentamiento caigan en particiones distintas.
@@ -35,8 +111,6 @@ Divide un conjunto de imágenes y máscaras en train, validation y test, agrupan
       - train_imgs, train_masks
       - val_imgs, val_masks
       - test_imgs, test_masks
-
-## Funciones Usadas:
 
 ### [TiffDataGeneratorAugmented.py](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/TiffDataGeneratorAugmented.py)
 
