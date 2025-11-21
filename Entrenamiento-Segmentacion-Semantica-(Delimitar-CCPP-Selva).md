@@ -15,7 +15,7 @@ Script usado para leer los datos de la carpeta [dataset_v0.9sentinel_tif](https:
 
 ## Funciones Usadas:
 
-### `[split_dataset_por_ccpp](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/utlis.py)`
+### [split_dataset_por_ccpp](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/utils.py)
 
 * Objetivo:
 Divide un conjunto de imágenes y máscaras en train, validation y test, agrupando los tiles por ID de CCPP para evitar que tiles del mismo asentamiento caigan en particiones distintas.
