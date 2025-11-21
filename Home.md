@@ -1,4 +1,5 @@
-# Descripcion General
+# PI: Delimitación automática de centros poblados rurales
+## Descripcion General
 
 El proyecto se dividió en dos entornos de acuedo a la distribución de los centros poblados de la Costa y Selva del Perú.
 
