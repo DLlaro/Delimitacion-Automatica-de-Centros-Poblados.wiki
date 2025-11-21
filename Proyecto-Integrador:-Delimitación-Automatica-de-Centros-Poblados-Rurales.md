@@ -9,7 +9,7 @@ En este Entorno:
 * Se desarrollo un modelo que identifique dichos centros pobladosy se implementó un prototipo funcional que exporte las delimitaciones inferidas.
   * Para este enfoque se desarrollo un modelo de [segmentacion semántica](Segmentacion Semantica)
 * Se entreno un modelo para la identificacion de casas en dichos centros poblados a fin de obtener un recuento del número de casas.
-  * Para este enfoque se desarrollo un modelo de [detección de objetos](Deteccion de Objetos)
+  * Para este enfoque se desarrollo un modelo de [text](Deteccion de Objetos)
 
 #### **2. Entorno NO Controlado (Costa)**  
 Los centros poblados rurales de la costa no son identificados a simple vista, existe dispersión de casas y conglomerados al mismo tiempo.
