@@ -55,3 +55,88 @@ Realiza inferencia sobre una imagen de prueba y visualiza las detecciones del mo
 La imagen se carga en formato BGR con OpenCV y se convierte a RGB para visualización correcta. El `predictor` procesa la imagen y genera predicciones de segmentación de instancias.
 Las instancias detectadas se transfieren a CPU y se imprime el número total de casas detectadas.
 La clase `Visualizer` dibuja las máscaras de segmentación, cajas delimitadoras y etiquetas sobre la imagen original. El resultado se muestra con Matplotlib en una figura de 10x10 pulgadas sin ejes visibles.
+
+### [Lectura de GeoTIFF y Capa Vectorial CCPP]()
+
+**Parámetros:**
+
+- `test_img_path`: Ruta de la imagen GeoTIFF de prueba
+- `CCPP_GPKG`: Ruta al archivo GeoPackage con centros poblados (`"capa_unida.gpkg"`)
+- `LAYER_CCPP = None`: Nombre de la capa a leer (None lee la capa por defecto)
+
+**Descripción:**
+
+Extrae la información geoespacial del GeoTIFF y carga la capa vectorial de Centros Poblados (CCPP) para análisis posterior.
+
+Con `rasterio` se abre el archivo GeoTIFF para obtener la transformación afín (`transform`) que relaciona coordenadas de píxel con coordenadas geográficas, y el sistema de referencia de coordenadas (`crs_raster`).
+
+Posteriormente, se lee el GeoPackage con `geopandas` que contiene información vectorial de centros poblados. Si no se especifica una capa particular, se carga la capa por defecto del archivo.
+
+Finalmente, se imprimen las columnas disponibles y las primeras filas del GeoDataFrame para inspeccionar la estructura de los datos vectoriales.
+
+### [Join Espacial entre Casas Detectadas y Centros Poblados]()
+
+**Parámetros:**
+
+- `gdf_pred`: GeoDataFrame con las casas detectadas (puntos)
+- `gdf_ccpp`: GeoDataFrame con los centros poblados (polígonos)
+- `CAMPO_ID_CCPP = "IDCCPP_17"`: Campo identificador del centro poblado
+- `CAMPO_NOM_CCPP = "NOMCCPP_17"`: Campo con el nombre del centro poblado
+- `how="left"`: Mantiene todas las casas, incluso si no caen en ningún polígono
+- `predicate="within"`: Condición espacial (punto dentro del polígono)
+
+**Descripción:**
+
+Realiza un join espacial para asignar a cada casa detectada el centro poblado (CCPP) correspondiente según su ubicación geográfica.
+
+La función `sjoin` de GeoPandas cruza los puntos de casas detectadas (`gdf_pred`) con los polígonos de centros poblados, seleccionando únicamente los campos de identificación, nombre y geometría del CCPP.
+
+El predicado `"within"` verifica si cada punto cae dentro de un polígono. El tipo `"left"` garantiza que todas las casas se conserven en el resultado, asignando valores nulos a aquellas que no intersectan con ningún centro poblado.
+
+Finalmente, se imprimen las columnas resultantes y las primeras filas para verificar que el join se realizó correctamente.
+
+### [Inferencia y Visualización en Múltiples Imágenes]()
+
+**Parámetros:**
+
+- `IMG_DIR`: Directorio con las imágenes GeoTIFF
+- `sample_imgs = random.sample(all_imgs, 4)`: Selección aleatoria de 4 imágenes
+- `metadata = MetadataCatalog.get("casas_train")`: Metadatos del dataset de entrenamiento
+- `scale=1.0`: Escala de visualización
+- `instance_mode=ColorMode.IMAGE_BW`: Imagen de fondo en blanco y negro
+- `figsize=(8,8)`: Tamaño de la figura en pulgadas
+
+**Descripción:**
+
+Realiza inferencia automática sobre múltiples imágenes seleccionadas aleatoriamente y visualiza los resultados de detección.
+
+Primero se construye una lista de todas las imágenes `.tif` disponibles en el directorio. Se seleccionan 4 imágenes al azar usando `random.sample()` para evaluar el desempeño del modelo en diferentes escenas.
+
+Para cada imagen seleccionada, se carga y convierte de BGR a RGB, se ejecuta el predictor para obtener las detecciones de casas, y se transfieren las instancias a CPU.
+
+La clase `Visualizer` dibuja las máscaras de segmentación sobre cada imagen y se muestra el resultado con Matplotlib, incluyendo el nombre del archivo como título y el conteo de casas detectadas en consola.
+
+Este proceso permite evaluar visualmente la capacidad de generalización del modelo en diferentes imágenes del dataset.
+
+### [Evaluación en Imágenes de Prueba Nuevas]()
+
+**Parámetros:**
+
+- `TEST_DIR = "/content/drive/MyDrive/PROYECTO_CASAS/images_test"`: Directorio con imágenes de prueba
+- `test_imgs`: Lista de archivos `.tif` en el directorio de prueba
+- `metadata = MetadataCatalog.get("casas_train")`: Metadatos del dataset de entrenamiento
+- `scale=1.0`: Escala de visualización
+- `instance_mode=ColorMode.IMAGE_BW`: Imagen de fondo en blanco y negro
+- `figsize=(8,8)`: Tamaño de la figura en pulgadas
+
+**Descripción:**
+
+Evalúa el modelo entrenado en un conjunto de imágenes completamente nuevas que no fueron vistas durante el entrenamiento.
+
+Se cargan todas las imágenes `.tif` desde el directorio de prueba `TEST_DIR`, que contiene datos independientes para validar la capacidad de generalización del modelo.
+
+Para cada imagen de prueba, se realiza la conversión de BGR a RGB, se ejecuta el predictor para detectar casas, y se transfieren las instancias a CPU para su procesamiento.
+
+El proceso imprime el nombre de cada archivo junto con el número de casas detectadas, permitiendo una evaluación cuantitativa rápida. La visualización con `Visualizer` muestra las máscaras de segmentación sobre cada imagen, facilitando la evaluación cualitativa de las predicciones.
+
+Este paso es crucial para verificar que el modelo funciona correctamente en datos no vistos y no está sobreajustado al conjunto de entrenamiento.
