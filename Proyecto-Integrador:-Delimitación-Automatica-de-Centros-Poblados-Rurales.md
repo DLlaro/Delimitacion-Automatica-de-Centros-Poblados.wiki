@@ -1,4 +1,4 @@
-## El proyecto se dividió en dos entornos de acuedo a la distribución de los centros poblados de la Costa y Selva del Perú.
+El proyecto se dividió en dos entornos de acuedo a la distribución de los centros poblados de la Costa y Selva del Perú.
 
 **1. Entorno Controlado (Selva)**  
 Los centros poblados rurales de la selva son visibles a simple vista ya que se agrupan en conglomerados rodeados de árboles
