@@ -2,9 +2,18 @@
 
 ## Descripción General
 Notebook usado para el entrenamiento del modelo de Deteccion de Casas en la Selva Peruana
-<p align="center">
-  <img src="https://i.ibb.co/B5sY7bd5/casas.png" alt="casas" width="400">
-</p>
+
+## Requisitos:
+- `torch` - PyTorch para deep learning
+- `torchvision` - Utilidades de visión computacional para PyTorch
+- `torchaudio` - Procesamiento de audio para PyTorch
+- `detectron2` - Framework de Facebook Research para detección de objetos y segmentación de instancias
+- `cv2` (OpenCV) - Procesamiento de imágenes
+- `geopandas` - Análisis de datos geoespaciales vectoriales
+- `shapely.geometry` - Manipulación de geometrías (Point, Polygon, etc.)
+- `rasterio` - Lectura y escritura de datos raster geoespaciales (GeoTIFF)
+- `matplotlib.pyplot` - Visualización de gráficos e imágenes
+- `detectron2` - Framework de Facebook Research para detección de objetos y segmentación de instancias
 
 ## Etapas realizadas
 
