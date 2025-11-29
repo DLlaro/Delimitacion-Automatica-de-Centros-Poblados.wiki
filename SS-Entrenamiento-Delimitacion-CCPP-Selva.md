@@ -1,7 +1,7 @@
 # [Notebook de entrenamiento para segmentación semántica](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/blob/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/entrenar_v0.9sentinel.ipynb)
 
 ## Descripción General
-Script usado dentro del [entorno local previamente configurado](SS-Configuración-del-entorno-local) para leer los datos de la carpeta [dataset_v0.9sentinel_tif](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento%20de%20Unet/dataset_v0.9sentinel_tif) y entrenar el modelo, donde se realizan las siguientes actividades listadas de manera general:
+Script usado dentro del [entorno local previamente configurado](SS-Configuración-del-entorno-local) con librerías adicionales instaladas para leer los datos de la carpeta [dataset_v0.9sentinel_tif](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento%20de%20Unet/dataset_v0.9sentinel_tif) y **entrenar el modelo**, donde se realizan las siguientes actividades listadas de manera general:
 
 - Carga de los datos
 - Split de los datos en train, val, test
