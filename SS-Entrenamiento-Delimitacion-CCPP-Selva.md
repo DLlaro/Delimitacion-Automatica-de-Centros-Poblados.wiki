@@ -129,7 +129,7 @@ El parámetro `verbose=1` muestra el progreso durante la evaluación.
 
 ## Archivos Usados:
 
-### utils.py que contiene -> [split_dataset_por_ccpp](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/utils.py)
+### utils.py que contiene -> [split_dataset_por_ccpp](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/blob/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/utils.py)
 
 * **Objetivo**:
 Divide un conjunto de imágenes y máscaras en train, validation y test, agrupando los tiles por ID de CCPP para evitar que tiles del mismo asentamiento caigan en particiones distintas.
@@ -150,7 +150,7 @@ Divide un conjunto de imágenes y máscaras en train, validation y test, agrupan
       - val_imgs, val_masks
       - test_imgs, test_masks
 
-### [TiffDataGeneratorAugmented.py](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion-de-ccpp/Entrenamiento-de-Unet/TiffDataGeneratorAugmented.py)
+### [TiffDataGeneratorAugmented.py](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/blob/main/Selva/Delimitacion%20de%20ccpp/Entrenamiento%20de%20Unet/TiffDataGeneratorAugmented.py)
 
 * **Objetivo**:
 Divide un conjunto de imágenes y máscaras en train, validation y test, agrupando los tiles por ID de CCPP para evitar que tiles del mismo asentamiento caigan en particiones distintas.
