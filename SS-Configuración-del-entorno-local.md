@@ -50,7 +50,7 @@ sudo apt update && sudo apt upgrade -y
 nvidia-smi
 ```
 Si aparece la información de la GPU significa que CUDA está funcionando en WSL2.  
-**6. Agregar pythons anteriores
+**6. Agregar pythons anteriores para poder descargar python 3.10.X**
 ```bash
     sudo add-apt-repository ppa:deadsnakes/ppa
     sudo apt update
