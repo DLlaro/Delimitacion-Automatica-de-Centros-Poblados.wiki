@@ -50,7 +50,12 @@ sudo apt update && sudo apt upgrade -y
 nvidia-smi
 ```
 Si aparece la información de la GPU significa que CUDA está funcionando en WSL2.  
-**6. Descargar python 3.10**
+**6. Agregar pythons anteriores
+```bash
+    sudo add-apt-repository ppa:deadsnakes/ppa
+    sudo apt update
+```
+**7. Descargar python 3.10**
 ```bash
 sudo apt install -y python3.10 python3.10-venv python3.10-dev
 ```
@@ -58,7 +63,7 @@ y verificamos la versión indique 3.10.X
 ```bash
 python3.10 --version
 ```
-**7. Crear el entorno virtual con python 3.10 con el siguiente nombre "tf220"**
+**8. Crear el entorno virtual con python 3.10 con el siguiente nombre "tf220"**
 ```bash
 python3.10 -m venv tf220
 ```
@@ -67,15 +72,15 @@ ahora activar el entorno virtual
 source tf220/bin/activate
 ```
 deberia aparecer al inicio de la ruta `(tf220)`usuario:...  
-**8. Actualizar pip**
+**9. Actualizar pip**
 ```bash
 pip install --upgrade pip
 ```
-**9. Instalar Tensorflow para usar CUDA**
+**10. Instalar Tensorflow para usar CUDA**
 ```bash
 pip install tensorflow[and-cuda]
 ```
-**10. Verificar la configuración de la GPU**
+**11. Verificar la configuración de la GPU**
 ```bash
 python3 -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"
 ```
@@ -83,11 +88,11 @@ Si se devuelve una lista de dispositivos GPU como la siguiente, entonces se ha i
 ```cmd
 [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
 ```
-**11. Instalar librerías de python necesarias**
+**12. Instalar librerías de python necesarias**
 ```bash
 pip install flask rasterio shapely geopandas opencv-python
 ```
-**12. Copiar la carpeta Unet dentro de home en WSL**
+**13. Copiar la carpeta Unet dentro de home en WSL**
 - Abre el Explorador de Archivos de windows
 - Ingresa la siguiente ruta
      ```bash
@@ -95,7 +100,7 @@ pip install flask rasterio shapely geopandas opencv-python
      ```
 dentro de esa ruta pega la carpeta [Unet/Sistema](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp)
 
-**13. Descargar el modelo del link dentro del archivo [modelo_drive](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Unet/Sistema/model)**
+**14. Descargar el modelo del link dentro del archivo [modelo_drive](https://github.com/DLlaro/Delimitacion-Automatica-de-Centros-Poblados/tree/main/Selva/Delimitacion%20de%20ccpp/Unet/Sistema/model)**
 Una vez descargado el archivo `.keras` pegar dentro del entorno WSL, en el siguiente path:  
 ```bash
 \\wsl.localhost\Ubuntu\home\<tu_usuario>\Unet\Sistema\model\<tu_archivo.keras>
