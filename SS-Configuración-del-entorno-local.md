@@ -40,7 +40,7 @@ wsl --install -d Ubuntu
 wsl
 ```
 **3. Crear un usuario y contraseña para Ubuntu**
-Guía Oficial: https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password
+Guía Oficial: https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password  
 **4. Actualizar Ubuntu**
 ```bash
 sudo apt update && sudo apt upgrade -y
