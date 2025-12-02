@@ -26,7 +26,7 @@ Se recomienda consultar [la guía oficial de instalación de TensorFlow](https:/
     - shapely
     - opencv-python
 
-**1. Entrar en Windows Powershell y ejecutar el siguiente comando para instalar WSL con la distribución de Ubuntu**
+**1. Entrar en Windows Powershell y ejecutar el siguiente comando para instalar WSL con la distribución de Ubuntu**  
 1.1. Instalar WSL
 ```bash
 wsl.exe
