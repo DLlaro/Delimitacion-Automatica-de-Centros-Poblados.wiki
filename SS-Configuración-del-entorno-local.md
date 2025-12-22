@@ -63,11 +63,11 @@ y verificamos la versión indique 3.10.X
 ```bash
 python3.10 --version
 ```
-**8. Moverse a ~ con:
+**8. Moverse a ~ (HOME) con:**
 ```bash
 cd ~
 ```
- Crear el entorno virtual con python 3.10 con el siguiente nombre "tf220"**
+**Crear el entorno virtual con python 3.10 con el siguiente nombre "tf220"**
 ```bash
 python3.10 -m venv tf220
 ```
